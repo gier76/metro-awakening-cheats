@@ -1,54 +1,58 @@
 # Metro Awakening – MamaCheats (UE4SS)
 
-Trainer/cheat mod for **Metro Awakening** (VR, UE4) running on **UE4SS v4** – Meta Quest PC build (Oculus/AirStream) and Steam layout.
+Trainer-/Cheat-Mod für **Metro Awakening** (VR, UE4) mit **UE4SS v4** – für den
+Meta-PC-Build (Oculus/AirStream) und Steam-Layout.
 
-| Feature | Config key | What it does |
+| Funktion | Config-Key | Wirkung |
 |---|---|---|
-| God mode | `god = 1` | Health is kept topped up; damage is ignored |
-| Infinite ammo | `ammo = 1` | Magazines of **all** weapons (pistol, rifle, shotgun, crossbow…) are refilled automatically; ammo slot `InfiniteAmmo` enabled |
-| Flashlight | `flashlight = 1` | Battery charge kept full |
-| Gas-mask filter | `filter = 1` | Filter durability kept full |
+| God Mode | `god = 1` | Leben wird automatisch aufgefüllt, Schaden wird ignoriert |
+| Unbegrenzte Munition | `ammo = 1` | Magazine **aller** Waffen (Pistole, Gewehr, Schrotflinte, Armbrust …) werden automatisch nachgeladen; `InfiniteAmmo` auf dem Ammo-Slot |
+| Taschenlampe | `flashlight = 1` | Akku bleibt voll |
+| Gasfilter | `filter = 1` | Filterhaltbarkeit bleibt voll |
 
-Verified in-game 2026-12-15 on the Meta-PC build: god mode + unlimited ammo on pistol, rifle and crossbow.
+In-Game verifiziert am 15.12.2026 auf dem Meta-PC-Build: God Mode +
+unbegrenzte Munition für Pistole, Gewehr und Armbrust.
 
 ---
 
-## Voraussetzungen / Requirements
+## Voraussetzungen
 
-1. **Metro Awakening** installed (Oculus/Meta PC build or Steam).
-2. **UE4SS v4** installed in the game folder – *not* included here.
-   Download: <https://github.com/UE4SS/UE4SS/releases> → unzip the contents into
-   `…\Impact\Binaries\Win64\` (so that `ue4ss\UE4SS.dll` exists).
-3. **PowerShell 5.1+** (standard on Windows 10/11).
+1. **Metro Awakening** installiert (Oculus/Meta-PC-Build oder Steam).
+2. **UE4SS v4** im Spielordner – *nicht* Teil dieses Pakets.
+   Download: <https://github.com/UE4SS/UE4SS/releases> → Entpacken nach
+   `…\Impact\Binaries\Win64\` (danach existiert `ue4ss\UE4SS.dll`).
+3. **PowerShell 5.1+** (Standard unter Windows 10/11).
 
 ## Installation
 
-Open PowerShell **as Administrator** (writing to `Program Files` needs elevation),
-then, from this folder:
+PowerShell **als Administrator** öffnen (Schreibzugriff auf `Program Files`),
+dann in diesem Ordner:
 
 ```powershell
 .\install.ps1
 ```
 
-The installer:
+Der Installer:
 
-* finds the game automatically (Oculus and Steam layouts) – override with
-  `.\install.ps1 -GameDir "D:\Games\Metro Awakening"` (any path that contains, or is, `Impact\Binaries\Win64`),
-* checks that UE4SS is present,
-* copies `mods\MamaCheats` into `…\Win64\ue4ss\Mods\` and injects the correct
-  absolute paths into `main.lua`,
-* adds `MamaCheats : 1` to `ue4ss\Mods\mods.txt`,
-* sets the hooks the mod needs in `UE4SS-settings.ini`
+* findet das Spiel automatisch (Oculus- und Steam-Layout) – überschreiben mit
+  `.\install.ps1 -GameDir "D:\Games\Metro Awakening"` (egal ob der Pfad den
+  Spielordner oder direkt `Impact\Binaries\Win64` ist),
+* prüft, ob UE4SS vorhanden ist,
+* kopiert `mods\MamaCheats` nach `…\Win64\ue4ss\Mods\` und setzt die absoluten
+  Pfade in `main.lua` ein,
+* trägt `MamaCheats : 1` in `ue4ss\Mods\mods.txt` ein,
+* setzt die nötigen Hooks in `UE4SS-settings.ini`
   (`HookProcessInternal`, `HookInitGameState`, `HookProcessLocalScriptFunction`,
-  `HookEngineTick` = 1, `HookLoadMap` = 0 – `HookLoadMap = 1` breaks the VR handshake),
-* writes the config file if none exists.
+  `HookEngineTick` = 1, `HookLoadMap` = 0 – `HookLoadMap = 1` zerstört den
+  VR-Handshake),
+* legt die Config-Datei an, falls keine existiert.
 
-`.\install.ps1 -DryRun` shows what would happen without touching anything.
-Re-running the installer after a game update is safe (idempotent).
+`.\install.ps1 -DryRun` zeigt nur an, was passieren würde. Nach Game-Updates
+einfach erneut ausführen (idempotent).
 
-## Configuration
+## Konfiguration
 
-`%USERPROFILE%\mama_config.txt`, created on first install:
+`%USERPROFILE%\mama_config.txt`, wird bei der ersten Installation angelegt:
 
 ```ini
 god = 1
@@ -57,54 +61,43 @@ flashlight = 1
 filter = 1
 ```
 
-Set any key to `0` to disable that feature. The file is re-read every 2 s –
-no game restart needed to toggle.
+Wert auf `0` setzt die jeweilige Funktion aus. Die Datei wird alle 2 Sekunden
+eingelesen – Schalter umlegen ohne Spiel-Neustart möglich.
 
-## Start the game
+## Spiel starten
 
-Always start through the **Meta Quest app / AirStream** (or the Steam launch).
-Starting `Impact-Win64-Shipping.exe` directly exits after ~1 s on the Meta build
-(VR handshake). This is a UE4SS/Oculus limitation, not a mod bug.
+Immer über die **Meta-Quest-App / AirStream** (bzw. Steam) starten.
+`Impact-Win64-Shipping.exe` direkt starten endet auf dem Meta-Build nach ~1 s
+(VR-Handshake). Das ist eine UE4SS/Oculus-Eigenheit, kein Mod-Fehler.
 
-## Troubleshooting
+## Fehlerbehebung
 
-| Symptom | Check |
+| Symptom | Prüfen |
 |---|---|
-| No cheats at all | `…\Win64\ue4ss\Mods\MamaCheats\mama_log.txt` – a fresh session must contain a `main.lua loaded v…` line. Missing = mod never loaded: is `MamaCheats : 1` in `mods.txt` (colon, not `=`)? Is UE4SS actually in `Win64\ue4ss\`? |
-| God mode works, ammo doesn't | Look in `mama_log.txt` for `ammo:` lines and the periodic `ammo: summary mags ok=… err=…` line |
-| Game crashes on launch | `UE4SS-settings.ini`: `HookLoadMap` must be `0`; GUI console off (`GuiConsoleEnabled = 0`) can also disturb the VR compositor |
-| Logs | `…\Mods\MamaCheats\mama_log.txt` (mod), `…\Win64\ue4ss\UE4SS.log` (engine) |
+| Gar keine Cheats | `…\Win64\ue4ss\Mods\MamaCheats\mama_log.txt` – frische Session muss eine Zeile `main.lua loaded v…` enthalten. Fehlt sie: steht `MamaCheats : 1` in `mods.txt` (Doppelpunkt, nicht `=`)? Liegt UE4SS wirklich in `Win64\ue4ss\`? |
+| God Mode ja, Munition nein | In `mama_log.txt` nach `ammo:`-Zeilen und der periódischen Zeile `ammo: summary mags ok=… err=…` schauen |
+| Spiel crasht beim Start | `UE4SS-settings.ini`: `HookLoadMap` muss `0` sein; GUI-Konsole aus (`GuiConsoleEnabled = 0`) stört den VR-Compositor ebenfalls |
+| Logs | `…\Mods\MamaCheats\mama_log.txt` (Mod), `…\Win64\ue4ss\UE4SS.log` (Engine) |
 
-## Uninstall
+## Deinstallation
 
 ```powershell
-.\uninstall.ps1        # asks before removing
-.\uninstall.ps1 -Force # no question
+.\uninstall.ps1        # fragt vorher nach
+.\uninstall.ps1 -Force # ohne Nachfrage
 ```
 
-Removes the mod folder and its `mods.txt` entry; keeps your config file.
+Entfernt den Mod-Ordner und den `mods.txt`-Eintrag; die Config-Datei bleibt
+erhalten.
 
-## Notes / Disclaimer
+## Hinweise / Disclaimer
 
-* Single-player fun mod. Do not use in any online or ranked context; you may
-  get banned by anti-cheat in games that mix both.
-* Reverse-engineered offsets/classes are tied to the shipped game build; a game
-  update can break individual features (the mod degrades gracefully and logs why).
-* Not affiliated with Vertigo Games, Snowblind or Meta.
+* Singleplayer-Fun-Mod. Nicht in Online- oder Ranglisten-Kontexten verwenden;
+  in Spielen mit Mix-Betrieb droht ein Bann durch Anti-Cheat.
+* Offsets/Klassen sind an den ausgelieferten Spielstand gebunden; ein Game-
+  Update kann einzelne Funktionen brechen (der Mod degradiert sauber und loggt
+  den Grund).
+* Nicht affiliated mit Vertigo Games, Snowblind oder Meta.
 
-## License
+## Lizenz
 
-MIT – see [LICENSE](LICENSE).
-
----
-
-## English summary
-
-UE4SS v4 Lua trainer for Metro Awakening (VR): god mode, automatic magazine
-refill for every weapon including the crossbow, flashlight battery, gas-mask
-filter. `install.ps1` locates the game (Oculus/Steam), installs the mod into
-`ue4ss\Mods`, enables it in `mods.txt`, patches the required UE4SS hooks and
-writes `%USERPROFILE%\mama_config.txt` (`god/ammo/flashlight/filter = 1|0`).
-Requires UE4SS v4 (separate download). Start the game via the Meta Quest app /
-AirStream, never the exe directly. Logs: `Mods\MamaCheats\mama_log.txt`.
-MIT licensed.
+MIT – siehe [LICENSE](LICENSE).
